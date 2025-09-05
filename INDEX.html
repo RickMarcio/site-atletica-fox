@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlética Fox - Universidade</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Cores da Atlética Fox - laranja, preto, branco */
+            --primary: #FF5C00;
+            --primary-dark: #D44A00;
+            --primary-light: #FF8C42;
+            --secondary: #000000;
+            --secondary-light: #333333;
+            --accent: #FFFFFF;
+            --accent-dark: #F5F5F5;
+            
+            /* Sistema de tipografia */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            --text-5xl: 3rem;
+            
+            /* Espaçamentos */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            
+            /* Bordas e sombras */
+            --radius-sm: 0.125rem;
+            --radius: 0.25rem;
+            --radius-md: 0.375rem;
+            --radius-lg: 0.5rem;
+            --radius-xl: 0.75rem;
+            --radius-2xl: 1rem;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            /* Transições */
+            --transition-fast: 150ms ease;
+            --transition-normal: 300ms ease;
+            --transition-slow: 500ms ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+            color: var(--secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container principal */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+        }
+
+        /* Navegação profissional */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            padding: var(--space-4) 0;
+            transition: all var(--transition-normal);
+        }
+
+        .navbar.scrolled {
+            padding: var(--space-3) 0;
+            box-shadow: var(--shadow-md);
+            background: rgba(255, 92, 0, 0.95);
+        }
+
+        .navbar.scrolled .nav-link {
+            color: white;
+        }
+
+        .navbar.scrolled .logo {
+            color: white;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: var(--text-2xl);
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--space-8);
+        }
+
+        .nav-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: var(--space-2) 0;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width var(--transition-normal);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Botões com efeitos profissionais */
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-3) var(--space-6);
+            font-weight: 700;
+            border-radius: var(--radius-xl);
+            text-decoration: none;
+            transition: all var(--transition-normal);
+            border: none;
+            cursor: pointer;
+            gap: var(--space-2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .button-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .button-primary:active {
+            transform: translateY(0);
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .button-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .button:hover::before {
+            left: 100%;
+        }
+
+        /* Seções com design moderno */
+        section {
+            padding: var(--space-16) 0;
+            scroll-margin-top: 100px;
+        }
+
+        .section-title {
+            font-size: var(--text-4xl);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: var(--space-12);
+            position: relative;
+            color: var(--secondary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: var(--primary);
+            border-radius: var(--radius-full);
+        }
+
+        /* Hero section com efeito parallax */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .fox-paw {
+            position: absolute;
+            opacity: 0.1;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M19.5,13.5A1.5,1.5,0,1,1,18,12,1.5,1.5,0,0,1,19.5,13.5Zm-6-5A1.5,1.5,0,1,1,12,7,1.5,1.5,0,0,1,13.5,8.5Zm-3,3A1.5,1.5,0,1,1,9,10,1.5,1.5,0,0,1,10.5,11.5Zm-3,3A1.5,1.5,0,1,1,6,13,1.5,1.5,0,0,1,7.5,14.5Z"/></svg>');
+            background-repeat: no-repeat;
+            width: 100px;
+            height: 100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: var(--space-16) var(--space-6);
+        }
+
+        .hero-title {
+            font-size: var(--text-5xl);
+            font-weight: 800;
+            margin-bottom: var(--space-6);
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: var(--text-xl);
+            margin-bottom: var(--space-10);
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        /* Cards modernos */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-8);
+            margin-top: var(--space-10);
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+            height: 100%;
+            border-top: 5px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: var(--space-8);
+        }
+
+        .card-title {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+            color: var(--secondary);
+        }
+
+        .card-text {
+            color: var(--secondary-light);
+            margin-bottom: var(--space-6);
+        }
+
+        /* Modalidades section */
+        .sports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-6);
+            margin-top: var(--space-10);
+        }
+
+        .sport-item {
+            background: white;
+            padding: var(--space-6);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+
+        .sport-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sport-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: var(--space-4);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: var(--space-16) 0 var(--space-8);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-10);
+        }
+
+        .footer-logo {
+            font-size: var(--text-2xl);
+            font-weight: 800;
+            color: white;
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .footer-heading {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            margin-bottom: var(--space-6);
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-link {
+            margin-bottom: var(--space-3);
+        }
+
+        .footer-link a {
+            color: var(--accent-dark);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-link a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-4);
+            margin-top: var(--space-6);
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all var(--transition-normal);
+        }
+
+        .social-link:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        /* Animações suaves */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-in {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            :root {
+                --text-3xl: 1.5rem;
+                --text-4xl: 1.875rem;
+                --text-5xl: 2.5rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 72px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                box-shadow: var(--shadow-lg);
+                padding: var(--space-6);
+                transition: left 0.3s ease;
+                gap: var(--space-4);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .card-grid, .sports-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        /* Utilitários */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-2 {
+            margin-top: var(--space-2);
+        }
+        
+        .mt-4 {
+            margin-top: var(--space-4);
+        }
+        
+        .mt-8 {
+            margin-top: var(--space-8);
+        }
+        
+        .mb-6 {
+            margin-bottom: var(--space-6);
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .justify-center {
+            justify-content: center;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: var(--text-2xl);
+            color: var(--secondary);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-paw"></i>
+                Atlética Fox
+            </a>
+            
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Início</a></li>
+                <li><a href="#about" class="nav-link">Sobre</a></li>
+                <li><a href="#sports" class="nav-link">Modalidades</a></li>
+                <li><a href="#events" class="nav-link">Eventos</a></li>
+                <li><a href="#contact" class="nav-link">Contato</a></li>
+            </ul>
+            
+            <a href="#join" class="button button-primary">Junte-se a Nós</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="fox-paw" style="top: 20%; left: 10%;"></div>
+        <div class="fox-paw" style="top: 60%; right: 15%;"></div>
+        <div class="fox-paw" style="bottom: 20%; left: 20%;"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">Atlética Fox <br> Paixão e Energia no Esporte</h1>
+            <p class="hero-subtitle">Representamos nossa universidade com garra, determinação e espírito esportivo</p>
+            <div class="hero-buttons">
+                <a href="#sports" class="button button-primary">Modalidades</a>
+                <a href="#events" class="button button-secondary">Próximos Eventos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Sobre a Atlética Fox</h2>
+            <div class="card-grid">
+                <div class="card animate-in" style="animation-delay: 0.1s">
+                    <img src="https://images.unsplash.com/photo-1549060279-7e168fce7090?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" class="card-img" alt="História">
+                    <div class="card-content">
+                        <h3 class="card-title">Nossa História</h3>
+                        <p class="card-text">Fundada em 2010, a Atlética Fox nasceu do desejo de unir estudantes através do esporte. De um pequeno grupo de amigos para uma das maiores associações esportivas universitárias da região.</p>
+                        <a href="#" class="button button-primary">Saiba mais</a>
+                    </div>
+                </div>
+                
+                <div class="card animate-in" style="animation-delay: 0.2s">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" class="card-img" alt="Missão">
+                    <div class="card-content">
+                        <h3 class="card-title">Nossa Missão</h3>
+                        <p class="card-text">Promover a integração entre os alunos através do esporte, representar nossa universidade em competições e desenvolver valores como trabalho em equipe, disciplina e superação.</p>
+                        <a href="#" class="button button-primary">Saiba mais</a>
+                    </div>
+                </div>
+                
+                <div class="card animate-in" style="animation-delay: 0.3s">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" class="card-img" alt="Valores">
+                    <div class="card-content">
+                        <h3 class="card-title">Nossos Valores</h3>
+                        <p class="card-text">Respeito, união, determinação e paixão pelo esporte. Esses são os pilares que guiam todas as nossas ações e decisões dentro e fora das quadras e campos.</p>
+                        <a href="#" class="button button-primary">Saiba mais</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Section -->
+    <section id="sports" class="sports">
+        <div class="container">
+            <h2 class="section-title">Modalidades Esportivas</h2>
+            <div class="sports-grid">
+                <div class="sport-item animate-in" style="animation-delay: 0.1s">
+                    <div class="sport-icon">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <h3>Basquete</h3>
+                    <p>Masculino e Feminino</p>
+                </div>
+                
+                <div class="sport-item animate-in" style="animation-delay: 0.2s">
+                    <div class="sport-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3>Futebol</h3>
+                    <p>Campo e Society</p>
+                </div>
+                
+                <div class="sport-item animate-in" style="animation-delay: 0.3s">
+                    <div class="sport-icon">
+                        <i class="fas fa-volleyball-ball"></i>
+                    </div>
+                    <h3>Vôlei</h3>
+                    <p>Quadra e Praia</p>
+                </div>
+                
+                <div class="sport-item animate-in" style="animation-delay: 0.4s">
+                    <div class="sport-icon">
+                        <i class="fas fa-swimmer"></i>
+                    </div>
+                    <h3>Natação</h3>
+                    <p>Competição e Maratonas</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <a href="#" class="button button-primary">Ver Todas as Modalidades</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-paw"></i>
+                        Atlética Fox
+                    </div>
+                    <p>Representando nossa universidade com excelência esportiva desde 2010.</p>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#home">Início</a></li>
+                        <li class="footer-link"><a href="#about">Sobre</a></li>
+                        <li class="footer-link"><a href="#sports">Modalidades</a></li>
+                        <li class="footer-link"><a href="#events">Eventos</a></li>
+                        <li class="footer-link"><a href="#contact">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">Contato</h3>
+                    <ul class="footer-links">
+                        <li class="footer-link">
+                            <i class="fas fa-map-marker-alt"></i> Universidade, Cidade - Estado
+                        </li>
+                        <li class="footer-link">
+                            <i class="fas fa-envelope"></i> contato@atleticafox.com
+                        </li>
+                        <li class="footer-link">
+                            <i class="fas fa-phone"></i> (00) 00000-0000
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <p>&copy; 2025 Atlética Fox - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para funcionalidades dinâmicas
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navbar scroll effect
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Mobile menu toggle
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Animação de elementos ao scroll
+            const animatedElements = document.querySelectorAll('.animate-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const element = entry.target;
+                        const delay = element.style.animationDelay || '0s';
+                        element.style.animationDelay = delay;
+                        element.classList.add('animate-in');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Smooth scrolling para links de navegação
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Fechar menu mobile se aberto
+                        if (navMenu.classList.contains('active')) {
+                            navMenu.classList.remove('active');
+                        }
+                        
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
